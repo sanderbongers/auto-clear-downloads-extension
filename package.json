@@ -1,6 +1,6 @@
 {
   "name": "auto-clear-downloads-extension",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A minimal browser extension that removes each download from the history after it finishes.",
   "scripts": {
     "build": "web-ext build --overwrite-dest",
@@ -14,7 +14,6 @@
   },
   "webExt": {
     "ignoreFiles": [
-      "icons/icon.svg",
       "scripts",
       "package*.json",
       "eslint.config.mjs",

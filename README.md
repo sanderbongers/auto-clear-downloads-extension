@@ -1,17 +1,17 @@
-# Auto-clear Downloads
+# <img src="icons/icon-64.png" width="64" height="64" alt=""> Auto-clear Downloads
 
-A minimal browser extension that removes each download from the downloads history shortly after it finishes.
+Automatically clears completed entries from the download list and history. Downloaded files stay on disk.
 
 [**Install for Firefox**](https://addons.mozilla.org/firefox/addon/auto-clear-downloads/)
 
 ## How it works
 
 A non-persistent background script is loaded on demand to handle a `downloads.onChanged` event and unloaded while idle.
-When a download's state flips to `complete`, it waits a short, per-download delay for the toolbar button to show its
-completion animation. It then clears the download from the download list, which in the case of Firefox means: from the
-Downloads panel and the history in the Library window.
+When a download's state flips to `complete`, it waits two seconds for the toolbar button to show its completion
+animation. It then removes the entry from the download list and history: in Firefox, the Downloads panel and the Library
+window.
 
-Note: it does not delete the download on disk, only its history entry.
+Files aren't deleted: only the history entry is removed.
 
 ## Browser support
 
@@ -24,8 +24,8 @@ Built on Manifest V3 for:
 
 **Another one?**
 
-Yes, all existing alternatives continuously poll the download history on a fixed timer. This one is event-driven rather
-than polling.
+Unlike all existing alternatives I could find, this extension responds to download completion events instead of polling
+the download history on a fixed timer.
 
 ## Development
 
@@ -44,4 +44,4 @@ Additional commands:
 | `npm run lint:extension` | Validate the extension with web-ext.     |
 | `npm run format:check`   | Check formatting without changing files. |
 | `npm run format`         | Apply Prettier formatting.               |
-| `npm run icons`          | Generate PNG icons from the SVG source.  |
+| `npm run icons`          | Derive 48/96px icons from 64/128px PNGs. |
