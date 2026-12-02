@@ -6,10 +6,7 @@ Automatically clears completed entries from the download list and history. Downl
 
 ## How it works
 
-A non-persistent background script is loaded on demand to handle a `downloads.onChanged` event and unloaded while idle.
-When a download's state flips to `complete`, it waits two seconds for the toolbar button to show its completion
-animation. It then removes the entry from the download list and history: in Firefox, the Downloads panel and the Library
-window.
+A non-persistent background script is loaded on demand to handle a `downloads.onChanged` event and unloaded while idle. When a download's state flips to `complete`, it waits two seconds for the toolbar button to show its completion animation. It then removes the entry from the download list and history: in Firefox, the Downloads panel and the Library window.
 
 Files aren't deleted: only the history entry is removed.
 
@@ -26,8 +23,7 @@ Built on Manifest V3 for:
 
 **Another one?**
 
-Unlike all existing alternatives I could find, this extension responds to download completion events instead of polling
-the download history on a fixed timer.
+Unlike all existing alternatives I could find, this extension responds to download completion events instead of polling the download history on a fixed timer.
 
 ## Development
 
