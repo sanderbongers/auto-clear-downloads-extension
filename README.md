@@ -13,6 +13,8 @@ window.
 
 Files aren't deleted: only the history entry is removed.
 
+The `history` permission is needed because Firefox keeps the Library's download list in the browsing history. The extension removes the download's address from it, which also removes any earlier visits to that exact address.
+
 ## Browser support
 
 Built on Manifest V3 for:
